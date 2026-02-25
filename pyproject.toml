@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-agent-lab"
+version = "0.1.0"
+description = "Python starter kit for building AI voice agents."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "openai>=1.108.1",
+  "python-dotenv>=1.1.1",
+  "pydantic>=2.11.7",
+  "httpx>=0.28.1",
+  "websockets>=15.0.1",
+  "tenacity>=9.1.2",
+  "rich>=14.1.0",
+  "typer>=0.17.3",
+]
+
+[project.optional-dependencies]
+voice = [
+  "numpy>=2.3.3",
+  "sounddevice>=0.5.2",
+  "soundfile>=0.13.1",
+]
+dev = [
+  "ruff>=0.13.1",
+  "mypy>=1.18.2",
+  "pytest>=8.4.2",
+  "pytest-asyncio>=1.2.0",
+]
+
+[project.scripts]
+voice-agent = "voice_agent.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = ["src"]
+packages = ["voice_agent"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["src"]
